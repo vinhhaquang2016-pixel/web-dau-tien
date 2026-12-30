@@ -43,6 +43,50 @@
   </header>
 
   <main class="container">
+    <section class="panel panel-spacing">
+      <div class="panel-header">
+        <h2 class="panel-title">Task Details &amp; Filter</h2>
+        <span id="result-count" class="result-count">0 tasks</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label for="filter-pic">PIC</label>
+          <select id="filter-pic">
+            <option value="ALL">Tất cả PIC</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-status">Trạng thái</label>
+          <select id="filter-status">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="DONE">Completed (Done)</option>
+            <option value="IN_PROGRESS">In Progress</option>
+          </select>
+        </div>
+
+        <div class="filter-field filter-grow">
+          <label for="filter-keyword">Từ khóa</label>
+          <input id="filter-keyword" type="search" placeholder="Tìm tên đầu việc hoặc PIC...">
+        </div>
+
+        <button id="btn-reset-filter" type="button" class="btn-ghost">Xóa lọc</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>PIC</th>
+              <th>Task</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="task-tbody"></tbody>
+        </table>
+      </div>
+    </section>
     <section class="panel">
       <div class="panel-header">
         <h1 class="panel-title">Analytics Overview</h1>
