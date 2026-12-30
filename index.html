@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang web đầu tiên</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>Xin chào!</h1>
+    <p>Đây là trang web tĩnh đầu tiên được tách thành HTML, CSS và JS.</p>
+    <button id="nut-chao" type="button">Bấm để thử</button>
+    <div id="thong-bao"></div>
+
+    <hr class="divider">
+
+    <h2>Ghi chú nhanh</h2>
+    <form id="form-ghi-chu" class="note-form">
+      <input
+        id="o-ghi-chu"
+        type="text"
+        placeholder="Nhập ghi chú rồi nhấn Enter hoặc Thêm..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Thêm</button>
+    </form>
+    <ul id="danh-sach-ghi-chu" class="note-list"></ul>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
