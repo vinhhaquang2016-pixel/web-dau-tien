@@ -1,73 +1,90 @@
-const nut = document.getElementById("nut-chao");
-const thongBao = document.getElementById("thong-bao");
-let soLanBam = 0;
+// Dữ liệu mẫu — thay bằng dữ liệu thật của bạn (hoặc xuất từ Excel/VBA)
+const PIC_DATA = [
+  { name: "Dung", done: 60, inProgress: 0 },
+  { name: "Cuong", done: 22, inProgress: 0 },
+  { name: "Bich", done: 21, inProgress: 0 },
+  { name: "Nam", done: 8, inProgress: 4 },
+  { name: "Dũng", done: 7, inProgress: 0 },
+];
 
-nut.addEventListener("click", () => {
-  soLanBam += 1;
-  thongBao.textContent = `Bạn đã bấm nút ${soLanBam} lần.`;
-});
+const totalDone = PIC_DATA.reduce((sum, item) => sum + item.done, 0);
+const totalProgress = PIC_DATA.reduce((sum, item) => sum + item.inProgress, 0);
+const totalTasks = totalDone + totalProgress;
+const donePercent = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
+const progressPercent = totalTasks ? Math.round((totalProgress / totalTasks) * 100) : 0;
 
-const STORAGE_KEY = "vnbike_notes_v1";
-const formGhiChu = document.getElementById("form-ghi-chu");
-const oGhiChu = document.getElementById("o-ghi-chu");
-const danhSach = document.getElementById("danh-sach-ghi-chu");
+// Cập nhật KPI
+document.getElementById("kpi-total").textContent = String(totalTasks);
+document.getElementById("kpi-done").textContent = String(totalDone);
+document.getElementById("kpi-progress").textContent = String(totalProgress);
+document.getElementById("donut-percent").textContent = `${donePercent}%`;
 
-function taiGhiChu() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+// Vẽ Donut SVG
+const radius = 68;
+const circumference = 2 * Math.PI * radius;
+const doneLen = (donePercent / 100) * circumference;
+const progressLen = (progressPercent / 100) * circumference;
+
+const circleDone = document.querySelector(".donut-progress");
+const circleRemaining = document.querySelector(".donut-remaining");
+
+circleDone.style.strokeDasharray = `${doneLen} ${circumference}`;
+circleDone.style.strokeDashoffset = "0";
+
+circleRemaining.style.strokeDasharray = `${progressLen} ${circumference}`;
+circleRemaining.style.strokeDashoffset = String(-doneLen);
+
+// Dựng thanh ngang theo từng PIC
+const picListEl = document.getElementById("pic-list");
+const maxPicTotal = Math.max(...PIC_DATA.map((p) => p.done + p.inProgress), 1);
+
+PIC_DATA.forEach((person) => {
+  const sum = person.done + person.inProgress;
+  const pct = sum ? Math.round((person.done / sum) * 100) : 0;
+
+  const row = document.createElement("div");
+  row.className = "pic-row";
+
+  const meta = document.createElement("div");
+  meta.className = "pic-meta";
+  meta.innerHTML = `
+    <span class="pic-name">${person.name}</span>
+    <span class="pic-stats">${sum} tasks (${pct}% Done)</span>
+  `;
+
+  const track = document.createElement("div");
+  track.className = "bar-track";
+
+  if (person.done > 0) {
+    const doneSeg = document.createElement("div");
+    doneSeg.className = "bar-done";
+    doneSeg.style.width = `${(person.done / maxPicTotal) * 100}%`;
+    doneSeg.textContent = String(person.done);
+    track.appendChild(doneSeg);
   }
-}
 
-function luuGhiChu(items) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-}
+  if (person.inProgress > 0) {
+    const progSeg = document.createElement("div");
+    progSeg.className = "bar-progress";
+    progSeg.style.width = `${(person.inProgress / maxPicTotal) * 100}%`;
+    progSeg.textContent = String(person.inProgress);
+    track.appendChild(progSeg);
+  }
 
-let ghiChus = taiGhiChu();
-
-function veDanhSach() {
-  danhSach.replaceChildren();
-
-  ghiChus.forEach((item) => {
-    const li = document.createElement("li");
-    li.className = "note-item";
-
-    const span = document.createElement("span");
-    span.textContent = item.text;
-
-    const btnXoa = document.createElement("button");
-    btnXoa.type = "button";
-    btnXoa.className = "btn-xoa";
-    btnXoa.textContent = "Xóa";
-    btnXoa.addEventListener("click", () => {
-      ghiChus = ghiChus.filter((g) => g.id !== item.id);
-      luuGhiChu(ghiChus);
-      veDanhSach();
-    });
-
-    li.append(span, btnXoa);
-    danhSach.appendChild(li);
-  });
-}
-
-formGhiChu.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const noiDung = oGhiChu.value.trim();
-  if (!noiDung) return;
-
-  ghiChus.unshift({
-    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    text: noiDung,
-  });
-
-  luuGhiChu(ghiChus);
-  veDanhSach();
-  oGhiChu.value = "";
-  oGhiChu.focus();
+  row.append(meta, track);
+  picListEl.appendChild(row);
 });
 
-veDanhSach();
+// Nút ẩn/hiện Analytics
+const btnToggle = document.getElementById("btn-toggle-analytics");
+const analyticsBody = document.getElementById("analytics-body");
+
+btnToggle.addEventListener("click", () => {
+  const isHidden = analyticsBody.classList.toggle("is-hidden");
+  btnToggle.textContent = isHidden ? "Show Analytics" : "Hide Analytics";
+});
+
+// Nút chia sẻ mẫu
+document.getElementById("btn-share").addEventListener("click", () => {
+  alert(`Tổng: ${totalTasks} | Hoàn thành: ${totalDone} (${donePercent}%) | Đang làm: ${totalProgress}`);
+});
