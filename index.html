@@ -3,31 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang web đầu tiên</title>
+  <title>MOM Dashboard Template</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="card">
-    <h1>Xin chào!</h1>
-    <p>Web construction training material.</p>
-    <button id="nut-chao" type="button">Bấm để thử</button>
-    <div id="thong-bao"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-circle" aria-hidden="true">MB</div>
+        <div>
+          <div class="brand-title">
+            <span>Project Homologation</span>
+            <span class="badge-local">LOCAL</span>
+          </div>
+          <p class="brand-sub">Interactive MOM Tracking Dashboard</p>
+        </div>
+      </div>
 
-    <hr class="divider">
+      <div class="topbar-actions">
+        <button id="btn-share" type="button" class="btn-share">Report &amp; Share</button>
+        <span class="badge-readonly">Read-Only</span>
 
-    <h2>Ghi chú nhanh</h2>
-    <form id="form-ghi-chu" class="note-form">
-      <input
-        id="o-ghi-chu"
-        type="text"
-        placeholder="Nhập ghi chú rồi nhấn Enter hoặc Thêm..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit">Thêm</button>
-    </form>
-    <ul id="danh-sach-ghi-chu" class="note-list"></ul>
-  </div>
+        <div class="kpi-group">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Tasks</span>
+            <strong id="kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-done">
+            <span class="kpi-label">Completed</span>
+            <strong id="kpi-done" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-progress">
+            <span class="kpi-label">In Progress</span>
+            <strong id="kpi-progress" class="kpi-value">0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-header">
+        <h1 class="panel-title">Analytics Overview</h1>
+        <button id="btn-toggle-analytics" type="button" class="btn-ghost">
+          Hide Analytics
+        </button>
+      </div>
+
+      <div id="analytics-body" class="analytics-grid">
+        <div class="donut-box">
+          <div class="donut-heading">Overall Project Progress</div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 180 180" class="donut-svg" aria-label="Tiến độ hoàn thành">
+              <circle class="donut-track" cx="90" cy="90" r="68"></circle>
+              <circle class="donut-progress" cx="90" cy="90" r="68"></circle>
+              <circle class="donut-remaining" cx="90" cy="90" r="68"></circle>
+            </svg>
+            <div class="donut-center">
+              <div id="donut-percent" class="donut-percent">0%</div>
+              <div class="donut-caption">Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="workload-box">
+          <div class="workload-heading">Resource Allocation (PIC Workload)</div>
+          <div id="pic-list" class="pic-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script src="./app.js" defer></script>
 </body>
